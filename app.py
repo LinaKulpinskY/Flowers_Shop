@@ -1,6 +1,8 @@
 from flask import Flask, render_template
+from data import db_session
 
 app = Flask(__name__)
+db_session.global_init("db/wikiforum.db")
 
 @app.route('/')
 def index():
