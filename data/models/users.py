@@ -6,6 +6,13 @@ from werkzeug.security import generate_password_hash,check_password_hash
 from flask_login import UserMixin
 
 
+association_table_1 = sqlalchemy.Table(
+    'clients_to_orders',
+    SqlAlchemyBase.metadata,
+    sqlalchemy.Column('orders', sqlalchemy.Integer,
+                      sqlalchemy.ForeignKey('orders.id')),
+    sqlalchemy.Column('users', sqlalchemy.Integer,
+                      sqlalchemy.ForeignKey('users.id')))
 
 class User(SqlAlchemyBase, UserMixin):
     __tablename__ = 'users'
@@ -19,7 +26,7 @@ class User(SqlAlchemyBase, UserMixin):
     photo_path = sqlalchemy.Column(sqlalchemy.String, default='static/image/profile_pictures/0.jpg')
     href = sqlalchemy.Column(sqlalchemy.String, nullable=True)
 
-    orders_maked = orm.relationship('Post', secondary='readers_to_posts', backref='users')
+    orders_maked = orm.relationship('Order', secondary='clients_to_orders', backref='users')
     address = sqlalchemy.Column(sqlalchemy.String)
 
 

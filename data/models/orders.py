@@ -7,7 +7,7 @@ from data import db_session
 
 
 class Order(SqlAlchemyBase):
-    __tablename__ = 'posts'
+    __tablename__ = 'orders'
 
     id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True, autoincrement=True)
     order_contents = sqlalchemy.Column(sqlalchemy.String)
