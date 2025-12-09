@@ -6,7 +6,7 @@ from data.config import *
 from data import db_session
 
 class Good(SqlAlchemyBase):
-    __tablename__ = 'orders'
+    __tablename__ = 'goods'
 
     id = sqlalchemy.Column(sqlalchemy.Integer, primary_key=True, autoincrement=True)
     title = sqlalchemy.Column(sqlalchemy.String, nullable=True)
